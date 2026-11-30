@@ -1,0 +1,47 @@
+[
+ {
+  "slug": "dr-amr-elkammah",
+  "name": "Dr. Amr Elkammah",
+  "title": "Dentist",
+  "photo": "",
+  "bio": "Multi-specialty dental clinic in Dokki for treatment and cosmetic dentistry.",
+  "whatsapp": "201279379396",
+  "phone": "+201279379396",
+  "booking": "",
+  "instagram": "https://www.instagram.com/clarity_dr_amrelkammah/",
+  "facebook": "https://www.facebook.com/Claritydentalclinic/",
+  "review": "",
+  "email": "",
+  "active": "نعم"
+ },
+ {
+  "slug": "dr-sara-hassan",
+  "name": "Dr. Sara Hassan",
+  "title": "Orthodontist",
+  "photo": "",
+  "bio": "Clear aligners and braces for adults and children, with a clear treatment plan from the first visit.",
+  "whatsapp": "201000000000",
+  "phone": "+201000000000",
+  "booking": "",
+  "instagram": "https://instagram.com/",
+  "facebook": "https://facebook.com/",
+  "review": "",
+  "email": "sara@example.com",
+  "active": "نعم"
+ },
+ {
+  "slug": "dr-omar-adel",
+  "name": "Dr. Omar Adel",
+  "title": "Implant Specialist",
+  "photo": "",
+  "bio": "Dental implants and fixed restorations using the latest digital techniques.",
+  "whatsapp": "201111111111",
+  "phone": "+201111111111",
+  "booking": "",
+  "instagram": "https://instagram.com/",
+  "facebook": "",
+  "review": "",
+  "email": "",
+  "active": "نعم"
+ }
+]

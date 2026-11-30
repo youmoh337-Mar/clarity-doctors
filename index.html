@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clarity Dental Doctors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Cairo:wght@400;600;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, premium clinic; Linktree-style link-in-bio
+   IDEA: one card a patient scans from a doctor's badge
+   PICTURE: full-bleed slate field with the Clarity script wave, avatar, stacked pill buttons
+   COLOUR and TYPE: slate #3C5164 → #1F2B36 (logo), white pills, silver #C9D5DF, gold #E9C46A for the review; Cairo + Cormorant italic
+   LAYOUT: one centred column, max 520px, avatar → name → social icons → buttons → footer */
+:root{color-scheme:dark;--s1:#46607A;--s2:#3C5164;--s3:#1F2B36;--silver:#C9D5DF;--gold:#E9C46A;--ink:#22303D}
+*{box-sizing:border-box;min-width:0}
+html{background:#1F2B36}html,body{margin:0;min-height:100%}
+body{font:16px/1.6 Inter,Cairo,system-ui,sans-serif;color:#fff;overflow-x:clip;
+ background:radial-gradient(120% 70% at 50% 0%,var(--s1) 0%,var(--s2) 45%,var(--s3) 100%) fixed;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.bgwave{position:fixed;inset:0;width:100%;height:100%;opacity:.10;pointer-events:none}
+.dz{position:fixed;width:clamp(70px,18vw,105px);opacity:.23;pointer-events:none;z-index:0}
+.dz svg{display:block;width:100%;height:auto}
+.dz1{top:3vh;left:-4vw;animation:dz1 24s ease-in-out infinite alternate}
+.dz2{bottom:3vh;right:-4vw;animation:dz2 24s ease-in-out infinite alternate}
+@keyframes dz1{0%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(28vw,8vh) rotate(6deg)}100%{transform:translate(58vw,0) rotate(-4deg)}}
+@keyframes dz2{0%{transform:translate(0,0) rotate(8deg)}50%{transform:translate(-28vw,-8vh) rotate(-6deg)}100%{transform:translate(-58vw,0) rotate(4deg)}}
+.wrap{z-index:1}
+.wrap{position:relative;max-width:520px;margin:0 auto;padding:48px 20px 28px;text-align:center}
+.av{width:104px;height:104px;border-radius:50%;margin:0 auto;display:block;object-fit:cover;
+ box-shadow:0 0 0 3px rgba(255,255,255,.9),0 14px 34px rgba(0,0,0,.35);background:var(--s2)}
+h1{font-size:24px;line-height:1.25;margin:18px 0 2px;font-weight:700;text-wrap:balance}
+.role{margin:0;color:var(--silver);font-weight:600;font-size:16px}
+.bio{margin:10px auto 0;max-width:38ch;color:rgba(255,255,255,.78);font-size:15px}
+.soc{display:flex;justify-content:center;gap:14px;margin:18px 0 6px}
+.soc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;
+ background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);transition:background .2s,transform .2s}
+.soc a:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+.soc svg{width:22px;height:22px}
+.list{display:grid;gap:14px;margin-top:24px}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 60px;
+ border-radius:18px;background:#fff;color:var(--ink);font-weight:600;font-size:16px;
+ box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px) scale(1.01);box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.btn:active{transform:scale(.98)}
+.btn .ic{position:absolute;inset-inline-start:10px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#EEF2F5;color:var(--s2)}
+.btn .ic svg{width:22px;height:22px}
+.btn small{display:block;font-weight:400;font-size:13px;color:#6B7A87;line-height:1.3}
+.btn.rev{background:linear-gradient(135deg,#fff 0%,#FFF7E3 100%);box-shadow:0 0 0 2px var(--gold),0 8px 22px rgba(0,0,0,.2)}
+.btn.rev .ic{background:var(--gold);color:#fff}
+.btn.rev small{color:#B7892A;letter-spacing:2px}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.foot{margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.6);font-size:13px}
+.foot b{font:italic 500 18px "Cormorant Garamond",serif;color:#fff;letter-spacing:.04em}
+.state{padding:30px 10px;color:var(--silver)}.state h1{color:#fff}
+.sk{height:16px;border-radius:8px;background:rgba(255,255,255,.15);margin:12px auto;animation:p 1.2s infinite alternate}
+@keyframes p{to{opacity:.4}}
+.in>*{animation:up .5s both}.in>*:nth-child(2){animation-delay:.05s}.in>*:nth-child(3){animation-delay:.1s}.in>*:nth-child(4){animation-delay:.15s}.in>*:nth-child(5){animation-delay:.2s}.in>*:nth-child(6){animation-delay:.25s}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="bgwave" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0C390 160 220 300 330 480S260 700 310 800" fill="none" stroke="#fff" stroke-width="2"/><path d="M335 0C425 170 255 310 365 490S295 710 345 800" fill="none" stroke="#fff" stroke-width="1"/></svg>
+<div class="dz dz1"><svg viewBox="0 0 400 500" aria-hidden="true"><rect x="11.5" y="11.5" width="377" height="377" fill="none" stroke="#054B7E" stroke-width="23"/><polygon points="63,45 336,45 200,181" fill="#054B7E"/><polygon points="355,64 355,336 219,200" fill="#3A88C5"/><polygon points="63,355 336,355 200,219" fill="#A0D8F5"/><text x="200" y="482" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="84" fill="#3A88C5">Dentolize</text></svg></div><div class="dz dz2"><svg viewBox="0 0 400 500" aria-hidden="true"><rect x="11.5" y="11.5" width="377" height="377" fill="none" stroke="#054B7E" stroke-width="23"/><polygon points="63,45 336,45 200,181" fill="#054B7E"/><polygon points="355,64 355,336 219,200" fill="#3A88C5"/><polygon points="63,355 336,355 200,219" fill="#A0D8F5"/><text x="200" y="482" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="84" fill="#3A88C5">Dentolize</text></svg></div>
+<main class="wrap">
+  <div id="app"><div class="av"></div><div class="sk" style="width:55%"></div><div class="sk" style="width:35%"></div></div>
+  <footer class="foot"><b>Clarity Dental Clinic</b><span>Dokki, Giza</span><div id="partner"></div></footer>
+</main>
+<script>
+{
+// حسابات العيادة العامة (بتظهر لو خانة الدكتور فاضية)
+const CLINIC_INSTAGRAM = "https://www.instagram.com/clarity_dr_amrelkammah/";
+const CLINIC_FACEBOOK = "https://www.facebook.com/Claritydentalclinic/";
+const CLINIC_REVIEW_URL = "https://share.google/0RrSKRCYulYlu0pN4";
+const LOGO = "data:image/jpeg;base64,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";
+// البيانات بتتحدث من شيت Clarity Doctors إلى doctors.json
+
+const I={
+ cal:'<path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+ wa:'<path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9.5c.3 2 2.2 4.2 4.5 5l1.2-1.2 1.8.8c-.2 1.2-1.2 1.9-2.4 1.6C11 15 9 13 8.2 10.4 7.9 9.2 8.6 8.2 9.8 8l.8 1.8z" fill="currentColor"/>',
+ ph:'<path d="M6 3h3l1.5 4.5-2 1.2a11 11 0 0 0 6.8 6.8l1.2-2L21 15v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+ ig:'<rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="1.1" fill="currentColor"/>',
+ fb:'<path d="M14 21v-7h2.5l.5-3h-3V9.2c0-.9.3-1.5 1.6-1.5H17V5.1A20 20 0 0 0 14.8 5C12.6 5 11 6.3 11 8.8V11H8.5v3H11v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+ star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="currentColor"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+ user:'<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c1.5-3.5 4.4-5 8-5s6.5 1.5 8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>{u=String(u||'').trim();return /^(https:|tel:|mailto:)/i.test(u)?u:''};
+const digits=s=>String(s||'').replace(/[^\d]/g,'');
+const isOn=v=>!/^(no|false|0|لا|x)$/i.test(String(v||'yes').trim());
+const getSlug=()=>decodeURIComponent(location.pathname.split('/').filter(Boolean).pop()||location.hash.slice(1)||'').replace(/\.html?$/,'').replace(/^index$/,'').toLowerCase();
+const app=document.getElementById('app');
+const ext='target="_blank" rel="noopener"';
+const btn=(href,ic,label,sub='',cls='')=>`<a class="btn ${cls}" href="${esc(href)}" ${href.startsWith('http')?ext:''}><span class="ic">${svg(ic)}</span><span>${label}${sub?`<small>${sub}</small>`:''}</span></a>`;
+
+function photoUrl(u){u=String(u||'').trim();const m=u.match(/\/d\/([\w-]{20,})|[?&]id=([\w-]{20,})/);
+ if(m&&/drive\.google/.test(u))return 'https://lh3.googleusercontent.com/d/'+(m[1]||m[2]);return /^https:/.test(u)?u:'/photos/'+d_slug(u)}
+const d_slug=s=>s;
+function avatar(d){const p=String(d.photo||'').trim()?photoUrl(d.photo):'/photos/'+d.slug+'.jpg';
+ return `<img class="av" alt="" src="${esc(p)}" onerror="this.onerror=null;this.src='${LOGO}'">`}
+
+function render(d){
+ document.title=d.name+' | Clarity Dental Clinic';
+ const wa=digits(d.whatsapp),tel=d.phone?'tel:'+d.phone.replace(/\s/g,''):'';
+ const ig=safeUrl(d.instagram)||CLINIC_INSTAGRAM,fb=safeUrl(d.facebook)||CLINIC_FACEBOOK,rv=safeUrl(d.review)||CLINIC_REVIEW_URL;
+ const soc=[ig&&`<a href="${esc(ig)}" ${ext} aria-label="Instagram">${svg('ig')}</a>`,
+  fb&&`<a href="${esc(fb)}" ${ext} aria-label="Facebook">${svg('fb')}</a>`,
+  wa&&`<a href="https://wa.me/${wa}" ${ext} aria-label="WhatsApp">${svg('wa')}</a>`].filter(Boolean).join('');
+ const list=[
+  safeUrl(d.booking)&&btn(safeUrl(d.booking),'cal','Book an appointment'),
+  wa&&btn('https://wa.me/'+wa,'wa','Chat on WhatsApp'),
+  tel&&btn(tel,'ph','Call the clinic',`<span dir="ltr">${esc(d.phone)}</span>`),
+  rv&&btn(rv,'star','Rate us on Google','★★★★★','rev'),
+  ig&&btn(ig,'ig','Follow us on Instagram'),
+  fb&&btn(fb,'fb','Visit our Facebook page'),
+  d.email&&btn('mailto:'+d.email,'mail','Email us')].filter(Boolean);
+ app.innerHTML=`<div class="in">${avatar(d)}
+  <h1>${esc(d.name)}</h1><p class="role">${esc(d.title)}</p>
+  ${d.bio?`<p class="bio">${esc(d.bio)}</p>`:''}
+  ${soc?`<nav class="soc">${soc}</nav>`:''}
+  <nav class="list">${list.join('')}</nav></div>`;
+}
+
+function directory(list){
+ document.title='Clarity Dental Clinic Doctors';
+ app.innerHTML=`<div class="in"><img class="av" alt="Clarity Dental Clinic" src="${LOGO}">
+  <h1>Our Doctors</h1><p class="role">Choose a doctor to view their page</p>
+  <nav class="soc"><a href="${CLINIC_INSTAGRAM}" ${ext} aria-label="Instagram">${svg('ig')}</a><a href="${CLINIC_FACEBOOK}" ${ext} aria-label="Facebook">${svg('fb')}</a></nav>
+  <nav class="list">${list.map(d=>btn('/'+d.slug,'user',esc(d.name),esc(d.title))).join('')}</nav></div>`}
+
+function state(t,s){app.innerHTML=`<div class="state in"><img class="av" alt="" src="${LOGO}"><h1>${t}</h1><p>${s}</p></div>`}
+
+const SHEET_ID="16PrkLcZJU0GxuZnZZwtz-JUL1_YK89NefjecWt_Pz3Y";
+const SHEET_CSV="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv&sheet=Doctors";
+function parseCSV(t){const rows=[];let r=[],f='',q=false;
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c=='"')q=true;else if(c==','){r.push(f);f=''}
+  else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);rows.push(r);r=[];f=''}
+  else f+=c}
+ if(f||r.length){r.push(f);rows.push(r)}
+ const h=(rows.shift()||[]).map(x=>x.trim().toLowerCase());
+ return rows.filter(x=>x.some(v=>v.trim())).map(x=>Object.fromEntries(h.map((k,i)=>[k,(x[i]||'').trim()]))).filter(x=>x.slug)}
+let DATA=null;
+async function load(){
+ if(!DATA){
+  try{const r=await fetch(SHEET_CSV+"&t="+Date.now());if(!r.ok)throw 0;DATA=parseCSV(await r.text());if(!DATA.length)throw 0}
+  catch(e){try{const r=await fetch('/doctors.json',{cache:'no-store'});DATA=await r.json()}
+   catch(e2){return state('Couldn’t load this page','Please try again in a moment.')}}}
+ const slug=getSlug();
+ if(!slug)return directory(DATA.filter(x=>isOn(x.active)));
+ const d=DATA.find(x=>(x.slug||'').toLowerCase()===slug);
+ if(!d)return state('Page not found','Please check the link or contact the clinic.');
+ if(!isOn(d.active))return state('This page is currently unavailable','For bookings and enquiries, please contact Clarity Dental Clinic.');
+ render(d);scrollTo(0,0);
+}
+load();
+}
+</script>
+</body>
+</html>
