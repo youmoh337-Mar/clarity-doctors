@@ -1,3 +1,7 @@
 {
-  "rewrites": [{ "source": "/:slug", "destination": "/" }]
+  "rewrites": [
+    { "source": "/dentolize", "destination": "/brand.html" },
+    { "source": "/medicolize", "destination": "/brand.html" },
+    { "source": "/:slug", "destination": "/" }
+  ]
 }
