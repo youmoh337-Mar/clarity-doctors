@@ -47,9 +47,9 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <script>
 {
 const UTM="utm_source=link_in_bio&utm_medium=organic_social&utm_campaign=qr_links";
-// كود مخفي في أول رسالة واتساب: حروف غير مرئية تمثل "os" (organic social)
+// رسالة واتساب فاضية فيها بس كود مخفي: حروف غير مرئية تمثل "os" (organic social)
 const ZW=s=>"\u2060"+[...s].map(c=>c.charCodeAt(0).toString(2).padStart(8,"0")).join("").replace(/0/g,"\u200B").replace(/1/g,"\u200C")+"\u2060";
-const waLink=(num,brand)=>"https://wa.me/"+num+"?text="+encodeURIComponent("مرحباً، أرغب في معرفة المزيد عن "+brand+ZW("os"));
+const waLink=(num,brand)=>"https://wa.me/"+num+"?text="+encodeURIComponent(ZW("os"));
 const BRANDS={
  dentolize:{name:"Dentolize",tag:"Dental Management Solutions",
   colors:["#054B7E","#3A88C5","#A0D8F5"],third:[[63,355],[336,355],[200,219]],
