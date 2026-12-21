@@ -47,16 +47,19 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <script>
 {
 const UTM="utm_source=link_in_bio&utm_medium=organic_social&utm_campaign=qr_links";
+// كود مخفي في أول رسالة واتساب: حروف غير مرئية تمثل "os" (organic social)
+const ZW=s=>"\u2060"+[...s].map(c=>c.charCodeAt(0).toString(2).padStart(8,"0")).join("").replace(/0/g,"\u200B").replace(/1/g,"\u200C")+"\u2060";
+const waLink=(num,brand)=>"https://wa.me/"+num+"?text="+encodeURIComponent("مرحباً، أرغب في معرفة المزيد عن "+brand+ZW("os"));
 const BRANDS={
  dentolize:{name:"Dentolize",tag:"Dental Management Solutions",
   colors:["#054B7E","#3A88C5","#A0D8F5"],third:[[63,355],[336,355],[200,219]],
-  whatsapp:"https://wa.me/201014471777",website:"https://dentolize.com/?"+UTM,
+  whatsapp:waLink("201014471777","Dentolize"),website:"https://dentolize.com/?"+UTM,
   instagram:"https://www.instagram.com/dentolize",facebook:"https://www.facebook.com/dentolize/",
   linkedin:"https://www.linkedin.com/company/dentolize",youtube:"https://youtube.com/channel/UCV8XRh15HhIp673X7gyWu2g",
   tiktok:"https://www.tiktok.com/@dentolize"},
  medicolize:{name:"Medicolize",tag:"Clinic Management Solutions",
   colors:["#522A72","#7F4592","#AE80B8"],third:[[45,64],[45,336],[181,200]],
-  whatsapp:"https://wa.me/201060116662",website:"https://medicolize.com/?"+UTM,
+  whatsapp:waLink("201060116662","Medicolize"),website:"https://medicolize.com/?"+UTM,
   instagram:"https://www.instagram.com/medicolize",facebook:"https://www.facebook.com/p/Medicolize-61559640771812/",
   linkedin:"https://www.linkedin.com/company/medicolize",youtube:"https://youtube.com/@medicolize",
   tiktok:"https://www.tiktok.com/@medicolizeinc"}

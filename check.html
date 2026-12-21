@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فحص مصدر الرسالة</title>
+<style>
+body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#F2F4F7;color:#1F2B36}
+.w{max-width:520px;margin:0 auto;padding:32px 20px}
+h1{font-size:22px;margin:0 0 6px}p{margin:0 0 14px;color:#5E6C78}
+textarea{width:100%;min-height:140px;font:16px system-ui;padding:12px;border:1px solid #CBD3DC;border-radius:12px;box-sizing:border-box}
+.r{margin-top:14px;padding:14px 16px;border-radius:12px;font-weight:700;font-size:18px}
+.ok{background:#E3F6EA;color:#11652F}.no{background:#FDEBEC;color:#9B1C24}
+</style></head><body><div class="w">
+<h1>فحص مصدر رسالة الواتساب</h1>
+<p>انسخ أول رسالة من العميل والصقها هنا.</p>
+<textarea id="t" placeholder="الصق الرسالة هنا"></textarea>
+<div id="r"></div>
+</div>
+<script>
+{
+const SRC={os:"Organic Social"};
+const t=document.getElementById('t'),r=document.getElementById('r');
+function check(){
+ const m=t.value.match(/\u2060([\u200B\u200C]+)\u2060/);
+ if(!t.value.trim()){r.className='';r.textContent='';return}
+ if(!m){r.className='r no';r.textContent='مفيش كود: المصدر غير معروف';return}
+ const bits=m[1].replace(/\u200B/g,'0').replace(/\u200C/g,'1');
+ let s='';for(let i=0;i+8<=bits.length;i+=8)s+=String.fromCharCode(parseInt(bits.slice(i,i+8),2));
+ r.className='r ok';r.textContent='المصدر: '+(SRC[s]||s);
+}
+t.addEventListener('input',check);
+}
+</script></body></html>
